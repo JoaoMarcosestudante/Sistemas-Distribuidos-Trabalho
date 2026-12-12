@@ -15,3 +15,7 @@ logs/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Trabalho 2: logs de execução (os resultados dos experimentos SÃO versionados)
+backend/logs/
+.pytest_cache/

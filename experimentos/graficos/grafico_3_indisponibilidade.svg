@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="422" viewBox="0 0 820 422" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Experimento 3 — Serviço indisponível: a consulta continua com resultado parcial">
+<title>Experimento 3 — Serviço indisponível: a consulta continua com resultado parcial</title>
+<rect width="820" height="422" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="650">Experimento 3 — Serviço indisponível: a consulta continua com resultado parcial</text>
+<text x="24.0" y="55.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="400">Média por cenário. Esquerda: empresas que responderam (de 4). Direita: tempo total da consulta.</text>
+<text x="200.0" y="84.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600">Empresas que responderam</text>
+<line x1="200.0" x2="200.0" y1="92" y2="404" stroke="#c2c2c2"/>
+<text x="200.0" y="420.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="245.0" x2="245.0" y1="92" y2="404" stroke="#e7e7e7"/>
+<text x="245.0" y="420.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">1</text>
+<line x1="290.0" x2="290.0" y1="92" y2="404" stroke="#e7e7e7"/>
+<text x="290.0" y="420.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">2</text>
+<line x1="335.0" x2="335.0" y1="92" y2="404" stroke="#e7e7e7"/>
+<text x="335.0" y="420.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">3</text>
+<line x1="380.0" x2="380.0" y1="92" y2="404" stroke="#e7e7e7"/>
+<text x="380.0" y="420.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<path d="M200.0,104.0 L376.0,104.0 Q380.0,104.0 380.0,108.0 L380.0,124.0 Q380.0,128.0 376.0,128.0 L200.0,128.0 Z" fill="#257de0"><title>A · todos no ar: 4,0 de 4</title></path>
+<text x="386.0" y="120.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">4,0 de 4</text>
+<path d="M200.0,156.0 L331.0,156.0 Q335.0,156.0 335.0,160.0 L335.0,176.0 Q335.0,180.0 331.0,180.0 L200.0,180.0 Z" fill="#257de0"><title>B · S2 com HTTP 503: 3,0 de 4</title></path>
+<text x="341.0" y="172.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">3,0 de 4</text>
+<path d="M200.0,208.0 L331.0,208.0 Q335.0,208.0 335.0,212.0 L335.0,228.0 Q335.0,232.0 331.0,232.0 L200.0,232.0 Z" fill="#257de0"><title>C · S2 processo derrubado: 3,0 de 4</title></path>
+<text x="341.0" y="224.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">3,0 de 4</text>
+<path d="M200.0,260.0 L286.0,260.0 Q290.0,260.0 290.0,264.0 L290.0,280.0 Q290.0,284.0 286.0,284.0 L200.0,284.0 Z" fill="#257de0"><title>D · S2 e S4 com 503: 2,0 de 4</title></path>
+<text x="296.0" y="276.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">2,0 de 4</text>
+<path d="M200.0,312.0 L331.0,312.0 Q335.0,312.0 335.0,316.0 L335.0,332.0 Q335.0,336.0 331.0,336.0 L200.0,336.0 Z" fill="#257de0"><title>E · S2 cai (crash) na consulta: 3,0 de 4</title></path>
+<text x="341.0" y="328.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">3,0 de 4</text>
+<path d="M200.0,364.0 L376.0,364.0 Q380.0,364.0 380.0,368.0 L380.0,384.0 Q380.0,388.0 376.0,388.0 L200.0,388.0 Z" fill="#257de0"><title>F · S2 desliga (gracioso): 4,0 de 4</title></path>
+<text x="386.0" y="380.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">4,0 de 4</text>
+<text x="600.0" y="84.0" font-size="12" fill="#191919" text-anchor="start" font-weight="600">Tempo total (ms)</text>
+<line x1="600.0" x2="600.0" y1="92" y2="404" stroke="#c2c2c2"/>
+<text x="600.0" y="420.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<line x1="640.0" x2="640.0" y1="92" y2="404" stroke="#e7e7e7"/>
+<text x="640.0" y="420.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">500</text>
+<line x1="680.0" x2="680.0" y1="92" y2="404" stroke="#e7e7e7"/>
+<text x="680.0" y="420.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">1.000</text>
+<line x1="720.0" x2="720.0" y1="92" y2="404" stroke="#e7e7e7"/>
+<text x="720.0" y="420.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">1.500</text>
+<line x1="760.0" x2="760.0" y1="92" y2="404" stroke="#e7e7e7"/>
+<text x="760.0" y="420.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">2.000</text>
+<path d="M600.0,104.0 L600.0,104.0 Q600.7,104.0 600.7,104.7 L600.7,127.3 Q600.7,128.0 600.0,128.0 L600.0,128.0 Z" fill="#f47230"><title>A · todos no ar: 9 ms</title></path>
+<text x="606.7" y="120.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">9 ms</text>
+<path d="M600.0,156.0 L616.1,156.0 Q620.1,156.0 620.1,160.0 L620.1,176.0 Q620.1,180.0 616.1,180.0 L600.0,180.0 Z" fill="#f47230"><title>B · S2 com HTTP 503: 251 ms</title></path>
+<text x="626.1" y="172.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">251 ms</text>
+<path d="M600.0,208.0 L616.2,208.0 Q620.2,208.0 620.2,212.0 L620.2,228.0 Q620.2,232.0 616.2,232.0 L600.0,232.0 Z" fill="#f47230"><title>C · S2 processo derrubado: 252 ms</title></path>
+<text x="626.2" y="224.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">252 ms</text>
+<path d="M600.0,260.0 L616.5,260.0 Q620.5,260.0 620.5,264.0 L620.5,280.0 Q620.5,284.0 616.5,284.0 L600.0,284.0 Z" fill="#f47230"><title>D · S2 e S4 com 503: 256 ms</title></path>
+<text x="626.5" y="276.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">256 ms</text>
+<path d="M600.0,312.0 L712.3,312.0 Q716.3,312.0 716.3,316.0 L716.3,332.0 Q716.3,336.0 712.3,336.0 L600.0,336.0 Z" fill="#f47230"><title>E · S2 cai (crash) na consulta: 1.454 ms</title></path>
+<text x="722.3" y="328.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">1.454 ms</text>
+<path d="M600.0,364.0 L716.7,364.0 Q720.7,364.0 720.7,368.0 L720.7,384.0 Q720.7,388.0 716.7,388.0 L600.0,388.0 Z" fill="#f47230"><title>F · S2 desliga (gracioso): 1.509 ms</title></path>
+<text x="726.7" y="380.0" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">1.509 ms</text>
+<text x="188.0" y="120.0" font-size="12" fill="#191919" text-anchor="end" font-weight="600">A · todos no ar</text>
+<text x="188.0" y="172.0" font-size="12" fill="#191919" text-anchor="end" font-weight="600">B · S2 com HTTP 503</text>
+<text x="188.0" y="224.0" font-size="12" fill="#191919" text-anchor="end" font-weight="600">C · S2 processo derrubado</text>
+<text x="188.0" y="276.0" font-size="12" fill="#191919" text-anchor="end" font-weight="600">D · S2 e S4 com 503</text>
+<text x="188.0" y="328.0" font-size="12" fill="#191919" text-anchor="end" font-weight="600">E · S2 cai (crash) na consulta</text>
+<text x="188.0" y="380.0" font-size="12" fill="#191919" text-anchor="end" font-weight="600">F · S2 desliga (gracioso)</text>
+</svg>

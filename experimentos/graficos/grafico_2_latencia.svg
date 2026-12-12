@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="460" viewBox="0 0 860 460" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Experimento 2 — Efeito da latência artificial no tempo total">
+<title>Experimento 2 — Efeito da latência artificial no tempo total</title>
+<rect width="860" height="460" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="650">Experimento 2 — Efeito da latência artificial no tempo total</text>
+<text x="24.0" y="55.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="400">Tempo médio da consulta (backend) por atraso injetado; a linha tracejada é o timeout por serviço</text>
+<line x1="24" y1="76" x2="40" y2="76" stroke="#257de0" stroke-width="2.5" stroke-linecap="round"/>
+<text x="46.0" y="80.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">1 serviço lento · concorrente</text>
+<line x1="259.4" y1="76" x2="275.4" y2="76" stroke="#f47230" stroke-width="2.5" stroke-linecap="round"/>
+<text x="281.4" y="80.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">4 serviços lentos · concorrente</text>
+<line x1="508.0" y1="76" x2="524.0" y2="76" stroke="#00b894" stroke-width="2.5" stroke-linecap="round"/>
+<text x="530.0" y="80.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">4 serviços lentos · sequencial</text>
+<line x1="90" x2="610" y1="390.0" y2="390.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="82.0" y="394.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="90" x2="610" y1="317.5" y2="317.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="82.0" y="321.5" font-size="11" fill="#666666" text-anchor="end" font-weight="400">2.000</text>
+<line x1="90" x2="610" y1="245.0" y2="245.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="82.0" y="249.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">4.000</text>
+<line x1="90" x2="610" y1="172.5" y2="172.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="82.0" y="176.5" font-size="11" fill="#666666" text-anchor="end" font-weight="400">6.000</text>
+<line x1="90" x2="610" y1="100.0" y2="100.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="82.0" y="104.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">8.000</text>
+<text x="38.0" y="245.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="400" transform="rotate(-90 38.0 245.0)">Tempo total da consulta (ms)</text>
+<text x="90.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<text x="133.3" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">250</text>
+<text x="176.7" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">500</text>
+<text x="263.3" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.000</text>
+<text x="350.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.500</text>
+<text x="419.3" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.900</text>
+<text x="523.3" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2.500</text>
+<text x="610.0" y="408.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">3.000</text>
+<text x="350.0" y="430.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="400">Atraso artificial por serviço (ms)</text>
+<line x1="90" x2="610" y1="317.5" y2="317.5" stroke="#dc3c3d" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="96.0" y="311.5" font-size="11" fill="#dc3c3d" text-anchor="start" font-weight="600">timeout = 2.000 ms</text>
+<path d="M90.0,389.7 L133.3,380.7 L176.7,371.6 L263.3,353.4 L350.0,335.4 L419.3,320.9 L523.3,317.3 L610.0,317.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.0" cy="389.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>1 serviço lento · concorrente — Atraso artificial por serviço 0: 7,5 ms</title></circle>
+<circle cx="133.3" cy="380.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>1 serviço lento · concorrente — Atraso artificial por serviço 250: 257,3 ms</title></circle>
+<circle cx="176.7" cy="371.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>1 serviço lento · concorrente — Atraso artificial por serviço 500: 507,4 ms</title></circle>
+<circle cx="263.3" cy="353.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>1 serviço lento · concorrente — Atraso artificial por serviço 1.000: 1.009,6 ms</title></circle>
+<circle cx="350.0" cy="335.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>1 serviço lento · concorrente — Atraso artificial por serviço 1.500: 1.506,9 ms</title></circle>
+<circle cx="419.3" cy="320.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>1 serviço lento · concorrente — Atraso artificial por serviço 1.900: 1.907,4 ms</title></circle>
+<circle cx="523.3" cy="317.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>1 serviço lento · concorrente — Atraso artificial por serviço 2.500: 2.006,9 ms</title></circle>
+<circle cx="610.0" cy="317.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>1 serviço lento · concorrente — Atraso artificial por serviço 3.000: 2.005,0 ms</title></circle>
+<path d="M90.0,389.7 L133.3,380.6 L176.7,371.6 L263.3,353.4 L350.0,335.2" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.0" cy="389.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>4 serviços lentos · concorrente — Atraso artificial por serviço 0: 7,4 ms</title></circle>
+<circle cx="133.3" cy="380.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>4 serviços lentos · concorrente — Atraso artificial por serviço 250: 259,7 ms</title></circle>
+<circle cx="176.7" cy="371.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>4 serviços lentos · concorrente — Atraso artificial por serviço 500: 508,8 ms</title></circle>
+<circle cx="263.3" cy="353.4" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>4 serviços lentos · concorrente — Atraso artificial por serviço 1.000: 1.009,1 ms</title></circle>
+<circle cx="350.0" cy="335.2" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>4 serviços lentos · concorrente — Atraso artificial por serviço 1.500: 1.510,4 ms</title></circle>
+<path d="M90.0,389.5 L133.3,352.9 L176.7,316.6 L263.3,244.1 L350.0,171.6" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.0" cy="389.5" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>4 serviços lentos · sequencial — Atraso artificial por serviço 0: 15,2 ms</title></circle>
+<circle cx="133.3" cy="352.9" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>4 serviços lentos · sequencial — Atraso artificial por serviço 250: 1.022,2 ms</title></circle>
+<circle cx="176.7" cy="316.6" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>4 serviços lentos · sequencial — Atraso artificial por serviço 500: 2.025,5 ms</title></circle>
+<circle cx="263.3" cy="244.1" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>4 serviços lentos · sequencial — Atraso artificial por serviço 1.000: 4.025,3 ms</title></circle>
+<circle cx="350.0" cy="171.6" r="4.5" fill="#00b894" stroke="#ffffff" stroke-width="2"><title>4 serviços lentos · sequencial — Atraso artificial por serviço 1.500: 6.024,4 ms</title></circle>
+<rect x="622" y="166.6" width="10" height="3" rx="1.5" fill="#00b894"/>
+<text x="638.0" y="171.6" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">4 serviços lentos · sequencial</text>
+<text x="638.0" y="185.6" font-size="11" fill="#666666" text-anchor="start" font-weight="400">6.024 ms</text>
+<rect x="622" y="312.3" width="10" height="3" rx="1.5" fill="#257de0"/>
+<text x="638.0" y="317.3" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">1 serviço lento · concorrente</text>
+<text x="638.0" y="331.3" font-size="11" fill="#666666" text-anchor="start" font-weight="400">2.005 ms</text>
+<rect x="622" y="342.3" width="10" height="3" rx="1.5" fill="#f47230"/>
+<text x="638.0" y="347.3" font-size="11.5" fill="#191919" text-anchor="start" font-weight="600">4 serviços lentos · concorrente</text>
+<text x="638.0" y="361.3" font-size="11" fill="#666666" text-anchor="start" font-weight="400">1.510 ms</text>
+</svg>

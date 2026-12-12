@@ -1,0 +1,6 @@
+t_s,de,para,motivo
+3.0,CLOSED,OPEN,3 falhas consecutivas (último erro: indisponivel)
+13.27,OPEN,HALF_OPEN,tempo de espera de 10 s terminou
+13.28,HALF_OPEN,OPEN,chamada de teste falhou (indisponivel)
+23.57,OPEN,HALF_OPEN,tempo de espera de 10 s terminou
+23.58,HALF_OPEN,CLOSED,chamada de teste bem-sucedida: serviço recuperado

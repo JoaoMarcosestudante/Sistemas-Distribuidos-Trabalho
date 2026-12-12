@@ -1,215 +1,213 @@
-# Arquitetura: Comparador de Passagens Rodoviárias
+# Arquitetura — Trabalho 2
 
-## 1. Visão geral
+## 1. Visão geral e evolução em relação ao Trabalho 1
 
-O sistema segue o padrão **Cliente → Agregador → Serviços**, também chamado de *scatter-gather*: o agregador espalha a mesma consulta para vários serviços independentes e depois reúne as respostas.
+| | Trabalho 1 | Trabalho 2 |
+|---|---|---|
+| Interface | Cliente de terminal (`cliente.py`) | **Frontend Web** (HTML/CSS/JS) servido na porta 8080 |
+| Componente central | Agregador TCP na porta 6000 | **Backend FastAPI** na porta 8000 (API REST) |
+| Empresas | 4 servidores TCP (5001–5004) | **4 APIs REST FastAPI** (5001–5004), com os **mesmos dados** |
+| Protocolo | JSON delimitado por `\n` sobre socket TCP | **HTTP/1.1 + JSON** (REST) |
+| Concorrência | 1 thread por cliente e 1 por serviço | E/S assíncrona (`asyncio`): `asyncio.gather` dispara as 4 chamadas juntas |
+| Falhas | Timeout de 2 s | Timeout + **retry com backoff** + **Circuit Breaker** + **resultado parcial** + **log estruturado** |
+| Operações | Consultar | Consultar, **reservar, consultar reserva, cancelar** |
+| Simulação | Latência e queda (controle por TCP) | Painel Web: latência, instabilidade, 503, travamento, falhas programadas e **queda real** |
 
-São **6 tipos de processo**, cada um rodando em seu próprio terminal e conversando **apenas por sockets TCP**:
+O padrão continua sendo o **scatter-gather** do Trabalho 1: o backend espalha a consulta para as 4 empresas
+e junta as respostas. O código do Trabalho 1 está preservado, intacto, em [`trabalho1/`](../trabalho1/).
 
-| Componente | Papel | Porta | Concorrência interna |
-|------------|-------|-------|----------------------|
-| Cliente (`cliente.py`) | Interface de terminal do passageiro | (cliente TCP) | Nenhuma: uma consulta por vez |
-| Agregador (`agregador.py`) | Servidor para os clientes e cliente dos serviços | 6000 | 1 thread por cliente; no modo concorrente, +1 thread por serviço |
-| Serviço 1 - Viação Marabá | Fonte de dados (empresa) | 5001 | 1 thread por conexão |
-| Serviço 2 - TransBrasil | Fonte de dados (empresa) | 5002 | 1 thread por conexão |
-| Serviço 3 - Expresso Pará | Fonte de dados (empresa) | 5003 | 1 thread por conexão |
-| Serviço 4 - Rodoviária Sul | Fonte de dados (empresa) | 5004 | 1 thread por conexão |
+**O que foi reaproveitado:** as tabelas de rotas, horários, preços e assentos de cada empresa; a regra de
+viagens genéricas para rotas não cadastradas; a normalização de nomes de cidades (sem acento e sem
+diferença entre maiúsculas e minúsculas); a variação de assentos por dia; a consolidação (ordenar por preço,
+mais econômica); os modos sequencial e concorrente; o timeout de 2 s; e a queda real da porta (`simular_queda`).
 
-## 2. Diagrama de arquitetura
+## 2. Componentes e processos
+
+São **6 processos independentes** (7 com os testes ou experimentos), cada um com sua porta:
+
+| Processo | Arquivo | Porta | Responsabilidade |
+|---|---|---|---|
+| Frontend | `frontend/servidor.py` + `frontend/` | 8080 | Entrega HTML, CSS e JS. Quem conversa com o backend é o navegador. |
+| Backend | `backend/executar.py` → `backend/app/` | 8000 | Valida, consulta as empresas com resiliência, consolida, registra eventos, encaminha reservas, expõe monitoramento e administração. |
+| Serviço 1 — Viação Marabá | `servicos/servico_1_viacao_maraba.py` | 5001 | API da empresa: viagens e reservas; simulação de falhas. |
+| Serviço 2 — TransBrasil | `servicos/servico_2_transbrasil.py` | 5002 | idem |
+| Serviço 3 — Expresso Pará | `servicos/servico_3_expresso_para.py` | 5003 | idem |
+| Serviço 4 — Rodoviária Sul | `servicos/servico_4_rodoviaria_sul.py` | 5004 | idem |
+
+Os quatro serviços usam a mesma biblioteca (`servicos/empresa_base.py`), mas cada arquivo é um **processo
+separado** com seus próprios dados, porta e estado: as reservas de uma empresa existem só na memória dela, e a
+queda de uma não afeta as outras. Isso equivale a quatro empresas que usam o mesmo framework.
+
+### Organização do backend
+
+```
+backend/app/
+├── main.py                     # rotas REST (viagens, reservas, monitoramento, admin)
+├── config.py                   # portas, URLs dos serviços e parâmetros de resiliência
+├── dominio/agregacao.py        # consolidação (ordenação, mais econômica/rápida, parcial)
+├── integracao/cliente_empresas.py   # cliente HTTP resiliente: CB -> timeout -> retry -> registro
+├── resiliencia/circuit_breaker.py   # máquina de estados CLOSED / OPEN / HALF_OPEN
+└── monitoramento/
+    ├── registro.py             # eventos (memória + backend/logs/eventos.jsonl) e métricas por serviço
+    └── disponibilidade.py      # monitor periódico dos processos (só para o painel)
+```
+
+## 3. Diagrama da arquitetura distribuída
 
 ```mermaid
 flowchart LR
-    subgraph Clientes["Processos cliente"]
-        C1["Cliente 1<br/>cliente.py"]
-        C2["Cliente 2<br/>cliente.py"]
-        EX["Experimentos<br/>experimento.py"]
+    subgraph Navegador["Navegador do usuário"]
+        UI["Interface Web<br/>Buscar · Reservas · Painel · Experimentos<br/>(HTML + CSS + JS)"]
     end
 
-    subgraph AG["Agregador :6000"]
+    subgraph FE["Processo Frontend :8080"]
+        ST["servidor.py<br/>arquivos estáticos"]
+    end
+
+    subgraph BE["Processo Backend :8000 (FastAPI + asyncio)"]
         direction TB
-        L["Socket servidor<br/>accept() em laço"]
-        T1["Thread Cliente-1"]
-        T2["Thread Cliente-2"]
-        M{"modo?"}
-        SEQ["Sequencial<br/>1 serviço por vez"]
-        CON["Concorrente<br/>4 threads + join()"]
-        CONS["Consolidação<br/>ordena por preço<br/>mais econômica<br/>tempo_total_ms"]
-        L --> T1 & T2
-        T1 & T2 --> M
-        M -- sequencial --> SEQ
-        M -- concorrente --> CON
-        SEQ & CON --> CONS
+        R["Rotas REST<br/>/api/viagens · /api/reservas<br/>/api/monitoramento · /api/admin"]
+        AG["Consolidação<br/>(scatter-gather)"]
+        CL["ClienteEmpresas<br/>Circuit Breaker → Timeout → Retry"]
+        CB1["CB S1"]:::cb
+        CB2["CB S2"]:::cb
+        CB3["CB S3"]:::cb
+        CB4["CB S4"]:::cb
+        LOG[("eventos.jsonl<br/>+ métricas")]
+        MON["Monitor de<br/>disponibilidade"]
+        R --> AG --> CL
+        CL --- CB1 & CB2 & CB3 & CB4
+        CL --> LOG
+        MON --> LOG
     end
 
-    subgraph SV["Serviços de empresas (processos independentes)"]
-        S1["Serviço 1<br/>Viação Marabá<br/>:5001"]
-        S2["Serviço 2<br/>TransBrasil<br/>:5002"]
-        S3["Serviço 3<br/>Expresso Pará<br/>:5003"]
-        S4["Serviço 4<br/>Rodoviária Sul<br/>:5004"]
+    subgraph SV["Serviços das empresas (processos independentes)"]
+        S1["Viação Marabá<br/>:5001"]
+        S2["TransBrasil<br/>:5002"]
+        S3["Expresso Pará<br/>:5003"]
+        S4["Rodoviária Sul<br/>:5004"]
     end
 
-    C1 -- "TCP / JSON" --> L
-    C2 -- "TCP / JSON" --> L
-    EX -- "TCP / JSON" --> L
-    SEQ -- "TCP / JSON<br/>timeout 2 s" --> S1 & S2 & S3 & S4
-    CON -- "TCP / JSON<br/>timeout 2 s" --> S1 & S2 & S3 & S4
-    EX -. "configurar_latencia" .-> S1 & S2 & S3 & S4
+    UI -- "GET páginas" --> ST
+    UI -- "HTTP/JSON (fetch)" --> R
+    CB1 -- "HTTP/JSON" --> S1
+    CB2 -- "HTTP/JSON" --> S2
+    CB3 -- "HTTP/JSON" --> S3
+    CB4 -- "HTTP/JSON" --> S4
+    MON -. "GET /admin/simulacao" .-> S1 & S2 & S3 & S4
+    EXP["experimentos/<br/>executar_experimentos.py"] -- "HTTP/JSON" --> R
+
+    classDef cb fill:#fff4d9,stroke:#a86400
 ```
 
-## 3. Diagrama de sequência: consulta no modo concorrente
+Fluxo principal: **Frontend → Backend → 4 serviços independentes → Backend → Frontend.**
+
+## 4. Diagrama de sequência — pesquisa de viagens com uma empresa falhando
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor P as Passageiro
-    participant C as Cliente
-    participant A as Agregador :6000
+    participant UI as Frontend (navegador)
+    participant B as Backend :8000
     participant S1 as Viação Marabá :5001
     participant S2 as TransBrasil :5002
     participant S3 as Expresso Pará :5003
     participant S4 as Rodoviária Sul :5004
 
-    P->>C: origem, destino, data, modo=2
-    C->>A: connect() TCP
-    A->>A: accept() e cria thread do cliente
-    C->>A: {"operacao":"consultar", ..., "modo":"concorrente"}\n
-    A->>A: valida a requisição e inicia o cronômetro
+    P->>UI: origem, destino, data → "Buscar"
+    UI->>B: GET /api/viagens?origem=Marabá&destino=Belém&data=…&modo=concorrente
+    B->>B: valida parâmetros e gera consulta_id
 
-    par Thread Servico-1
-        A->>S1: {"operacao":"consultar","origem","destino","data"}\n
-        S1-->>A: {"fonte":"Viação Marabá","viagens":[...],"status":"sucesso"}\n
-    and Thread Servico-2
-        A->>S2: consulta JSON
-        S2-->>A: resposta JSON
-    and Thread Servico-3
-        A->>S3: consulta JSON
-        Note over A,S3: se não responder em 2 s:<br/>"Serviço 3 indisponível"
-        S3-->>A: resposta JSON (ou timeout)
-    and Thread Servico-4
-        A->>S4: consulta JSON
-        S4-->>A: resposta JSON
+    par asyncio.gather (as 4 chamadas ao mesmo tempo)
+        B->>S1: GET /api/viagens (timeout 2 s)
+        S1-->>B: 200 {"viagens":[…], "status":"sucesso"}
+    and
+        B->>S2: GET /api/viagens (tentativa 1)
+        S2-->>B: 503 Serviço indisponível
+        Note over B: falha transitória → retry após 0,2 s
+        B->>S2: GET /api/viagens (tentativa 2)
+        S2-->>B: 503
+        Note over B: retry após 0,4 s
+        B->>S2: GET /api/viagens (tentativa 3)
+        S2-->>B: 503
+        Note over B: tentativas esgotadas → CB S2 conta 1 falha
+    and
+        B->>S3: GET /api/viagens
+        Note over S3: latência de 3 s
+        Note over B: 2 s sem resposta → timeout (sem retry)
+    and
+        B->>S4: GET /api/viagens
+        S4-->>B: 200 {"viagens":[…]}
     end
 
-    A->>A: join() das 4 threads
-    A->>A: consolida, ordena por preço, define mais_economica, calcula tempo_total_ms
-    A-->>C: {"viagens":[...], "mais_economica":{...}, "tempo_total_ms":803.8, "avisos":[...]}\n
-    C-->>P: tabela EMPRESA | SAÍDA | CHEGADA | DURAÇÃO | PREÇO
+    B->>B: consolida S1 + S4, ordena por preço, status = "parcial"
+    B->>B: registra eventos (chamada, retry, timeout, consulta)
+    B-->>UI: 200 {"status":"parcial", "viagens":[…], "servicos":[…], "avisos":[…]}
+    UI-->>P: viagens de 2 empresas + aviso "TransBrasil indisponível, Expresso Pará não respondeu a tempo"
 ```
 
-No **modo sequencial**, o bloco `par` é substituído por quatro pares requisição/resposta executados um depois do outro na própria thread do cliente. Por isso o tempo total é a **soma** dos tempos dos serviços, e não o **máximo** deles.
+## 5. Diagrama de sequência — reserva com retry idempotente
 
-## 4. Protocolo de comunicação
+```mermaid
+sequenceDiagram
+    autonumber
+    actor P as Passageiro
+    participant UI as Frontend
+    participant B as Backend
+    participant S as Serviço da empresa
 
-### 4.1 Transporte e enquadramento
-
-- **Transporte:** TCP (IPv4), `socket.AF_INET` + `socket.SOCK_STREAM`.
-- **Formato:** JSON codificado em **UTF-8**.
-- **Delimitação:** cada mensagem ocupa **uma linha** e termina com `\n`. O receptor lê do socket até encontrar `\n`, o que resolve a fragmentação do TCP (uma mensagem pode chegar em vários `recv()`).
-- **Tamanho máximo:** 1 MB por mensagem. Acima disso a conexão é descartada.
-
-### 4.2 Ciclo de vida das conexões
-
-| Trecho | Abertura | Encerramento |
-|--------|----------|--------------|
-| Agregador → Serviço | Uma conexão nova para cada consulta a cada serviço | O serviço fecha a conexão logo após enviar a resposta |
-| Cliente → Agregador | O cliente abre uma conexão por consulta | O cliente fecha após receber a resposta. O agregador também aceita várias requisições na mesma conexão (uma por linha) e encerra quando o cliente fecha, ou após 300 s de inatividade |
-
-### 4.3 Mensagens
-
-**1. Cliente → Agregador**
-```json
-{"operacao": "consultar", "origem": "Marabá", "destino": "Belém", "data": "2026-11-20", "modo": "concorrente"}
-```
-`modo`: `"sequencial"` ou `"concorrente"`.
-
-**2. Agregador → Serviço**
-```json
-{"operacao": "consultar", "origem": "Marabá", "destino": "Belém", "data": "2026-11-20"}
+    P->>UI: "Reservar" + nome, documento, quantidade
+    UI->>B: POST /api/reservas {empresa_id, viagem_id, passageiro, …}
+    B->>B: gera Idempotency-Key = uuid4
+    B->>S: POST /api/reservas (Idempotency-Key: k)
+    S--xB: falha transitória (503 / conexão interrompida)
+    B->>S: POST /api/reservas (MESMA Idempotency-Key: k)
+    S->>S: se k já foi processada, devolve a resposta original; senão, reserva
+    S-->>B: 201 {"reserva": {"localizador": "VM7K2Q9A", …}}
+    B-->>UI: 201 {"reserva": …, "tentativas": 2}
+    UI-->>P: "Reserva confirmada! Localizador VM7K2Q9A"
 ```
 
-**3. Serviço → Agregador**
-```json
-{
-  "fonte": "Expresso Pará",
-  "origem": "Marabá",
-  "destino": "Belém",
-  "data": "2026-11-20",
-  "viagens": [
-    {"saida": "08:00", "chegada": "16:30", "duracao_min": 510, "preco": 189.90, "assentos": 12}
-  ],
-  "status": "sucesso",
-  "tempo_resposta_ms": 801.2
-}
-```
-`status`: `"sucesso"`, `"sem_resultados"` (lista vazia) ou `"erro"` (acompanhado de `"mensagem"`).
+## 6. Escolha do protocolo: REST/JSON (Alternativa A)
 
-**4. Agregador → Cliente**
-```json
-{
-  "status": "sucesso",
-  "origem": "Marabá", "destino": "Belém", "data": "2026-11-20",
-  "modo_usado": "concorrente",
-  "viagens": [
-    {"empresa": "Rodoviária Sul", "saida": "07:30", "chegada": "16:30", "duracao_min": 540, "preco": 165.0, "assentos": 5},
-    {"empresa": "Viação Marabá",  "saida": "19:00", "chegada": "03:50", "duracao_min": 530, "preco": 168.5, "assentos": 25}
-  ],
-  "mais_economica": {"empresa": "Rodoviária Sul", "saida": "07:30", "chegada": "16:30", "duracao_min": 540, "preco": 165.0, "assentos": 5},
-  "total_viagens": 8,
-  "servicos_consultados": 4,
-  "servicos_responderam": 3,
-  "detalhes_servicos": [
-    {"id": 1, "empresa": "Viação Marabá", "tempo_ms": 802.1, "status": "sucesso"},
-    {"id": 2, "empresa": "TransBrasil", "tempo_ms": 0.3, "status": "indisponivel"}
-  ],
-  "avisos": ["Serviço 2 (TransBrasil) indisponível: conexão recusada (serviço desligado)"],
-  "tempo_total_ms": 804.2
-}
-```
-(listas abreviadas no exemplo)
+**Decisão:** todos os componentes conversam por **HTTP com mensagens JSON (REST)**.
 
-`status` geral: `"sucesso"` (há viagens), `"sem_resultados"` (serviços responderam, mas sem viagens), `"falha"` (nenhum serviço respondeu) ou `"erro"` (requisição inválida, com `"mensagem"`).
+**Motivos:**
+1. **Continuidade:** o Trabalho 1 já usava JSON; os formatos das mensagens foram mantidos e ampliados.
+2. **O navegador fala HTTP/JSON nativamente** (`fetch`), sem bibliotecas SOAP no frontend.
+3. **Semântica dos métodos HTTP:** `GET` (consultar, seguro e repetível), `POST` (criar reserva, com
+   `Idempotency-Key` para permitir retry), `DELETE` (cancelar, idempotente), `PUT` (substituir a configuração
+   de simulação). A política de retry usa essa semântica.
+4. **Os códigos de status HTTP carregam a classificação da falha:** 503/502/504/500 são transitórios e
+   permitem retry; 4xx são erros de negócio, que não são repetidos nem abrem o circuito.
+5. **Contrato documentado e testável:** o FastAPI gera automaticamente a especificação **OpenAPI** de cada
+   processo (`/docs` e `/openapi.json`), que cumpre o papel do WSDL no SOAP.
 
-**5. Operações de controle: Experimentos → Serviço**
+**Comunicação real:** cada chamada atravessa a pilha TCP/IP até outro processo (`httpx.AsyncClient` → Uvicorn).
+Não há `import` de código entre os componentes em tempo de execução, e a queda de um processo provoca
+“connection refused” de verdade.
 
-Usadas apenas pelo `experimento.py`, para automatizar os experimentos 3 a 5. O cliente e o agregador não as utilizam.
+## 7. Concorrência
 
-| Operação | Requisição | Resposta |
-|----------|-----------|----------|
-| Consultar estado | `{"operacao": "status"}` | `{"fonte": "...", "status": "sucesso", "porta": 5001, "latencia_segundos": 0.8}` |
-| Alterar latência | `{"operacao": "configurar_latencia", "latencia_segundos": 0.8}` | `{"fonte": "...", "status": "sucesso", "latencia_anterior": 0.8, "latencia_segundos": 0.8}` |
-| Simular queda | `{"operacao": "simular_queda", "duracao_segundos": 20}` | `{"fonte": "...", "status": "sucesso", "duracao_segundos": 20}` |
+- **Backend:** um único processo Uvicorn com laço de eventos `asyncio`. Uma consulta concorrente cria as 4
+  chamadas com `asyncio.gather`, e o tempo total fica próximo do serviço mais lento, limitado pelo timeout.
+  Várias consultas de usuários diferentes são intercaladas pelo laço de eventos (experimento 5), sem uma
+  thread por cliente.
+- **Serviços:** também assíncronos; a latência simulada usa `asyncio.sleep`, então um serviço “lento” continua
+  atendendo outras requisições e as rotas `/admin`.
+- **Pool de conexões HTTP:** `httpx.AsyncClient` com até 400 conexões e *keep-alive*. Quando um serviço cai,
+  as conexões mantidas no pool ficam inválidas, o que gera erros de comunicação que o retry trata.
 
-`simular_queda` **fecha de verdade o socket servidor** do serviço pelo tempo pedido. Durante esse período, novas conexões recebem *conexão recusada*, exatamente como acontece com um serviço desligado. Ao fim do prazo, a porta é reaberta automaticamente. Conexões que já estavam em andamento são concluídas normalmente.
+## 8. Segurança das rotas administrativas
 
-### 4.4 Tratamento de erros
+- **Serviços:** `/admin/*` só aceita requisições de `127.0.0.1`/`::1` **e** com o cabeçalho
+  `X-Admin-Token` (padrão `sd-2026-demo`, alterável pela variável `ADMIN_TOKEN`). Por padrão os serviços
+  escutam apenas em `127.0.0.1`.
+- **Backend:** `/api/admin/*` só aceita requisições do localhost. Se `BACKEND_ADMIN_TOKEN` for definido, o
+  painel passa a pedir esse token. O CORS libera apenas a origem do frontend (`http://127.0.0.1:8080`).
+- Os controles de simulação **não devem ser expostos numa implantação pública**; foram feitos para a
+  demonstração local.
 
-| Situação | Onde | Comportamento |
-|----------|------|---------------|
-| JSON inválido ou mensagem que não é objeto | Serviço / Agregador | Responde `{"status":"erro","mensagem":"JSON inválido"}` e continua no ar |
-| Operação desconhecida | Serviço / Agregador | `status: "erro"`, `"Operação desconhecida: X"` |
-| Origem ou destino vazios, iguais, ou data inválida | Serviço | `status: "erro"` com a mensagem explicando o problema |
-| Modo diferente de sequencial/concorrente | Agregador | `status: "erro"`, `"Modo inválido"` |
-| Rota não cadastrada | Serviço | Gera viagens genéricas para a rota pedida |
-| Serviço desligado (`ConnectionRefusedError`) | Agregador | Ignora o serviço e adiciona o aviso `"Serviço X (...) indisponível: conexão recusada"` |
-| Serviço lento (mais de 2 s) | Agregador | `socket.timeout` com prazo total de 2 s por serviço (conexão + leitura); aviso `"tempo limite de 2 s excedido"` |
-| Resposta corrompida | Agregador | Aviso `"resposta inválida"`; o serviço é tratado como indisponível |
-| Cliente desconecta no meio | Agregador | A exceção é capturada na thread do cliente, que é encerrada sem afetar as outras |
-| Agregador fora do ar | Cliente | Mostra "não foi possível conectar ao agregador" e volta ao menu |
-
-## 5. Decisões de projeto
-
-- **Thread por conexão** nos serviços e no agregador: simples e suficiente para a escala do trabalho. Também permite que vários agregadores ou clientes sejam atendidos ao mesmo tempo.
-- **Timeout com prazo absoluto** (`prazo = início + 2 s`): o tempo restante é recalculado antes de cada `recv()`, de modo que um serviço que envia a resposta aos poucos também não ultrapasse 2 s.
-- **Lista de resultados pré-alocada** no modo concorrente (`resultados[i]`): cada thread escreve só na sua posição, então não há disputa e não é necessário lock.
-- **`accept()` com timeout de 1 s**: permite encerrar os servidores com Ctrl+C também no Windows, onde um `accept()` bloqueante não recebe a interrupção.
-- **Sem `import` entre componentes**: cada serviço é um arquivo autossuficiente. Os dados das empresas ficam em um bloco delimitado no topo de cada arquivo.
-
-## 6. Análise de desempenho
-
-Com latência `L` por serviço e `N` serviços:
-
-- **Sequencial:** `T ≈ N × L` → 4 × 0,8 s ≈ **3,2 s** (medido: 3208,9 ms)
-- **Concorrente:** `T ≈ max(L₁..Lₙ)` → **0,8 s** (medido: 803,8 ms)
-- **Speedup teórico:** `N = 4` (medido: 3,99x)
-
-Como as threads passam quase todo o tempo bloqueadas em E/S de rede (`recv`), o GIL do Python não limita o ganho: ele é liberado durante as chamadas de E/S.
+Detalhes de timeout, retry e Circuit Breaker: [`tolerancia_a_falhas.md`](tolerancia_a_falhas.md).
+Endpoints e mensagens: [`api.md`](api.md).

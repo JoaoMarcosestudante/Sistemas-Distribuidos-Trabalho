@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rota Certa · Comparador de Passagens Rodoviárias</title>
+  <meta name="description" content="Comparador de passagens rodoviárias — Trabalho 2 de Sistemas Distribuídos (UNIFESSPA)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b5d4b'/%3E%3Cpath d='M8 21V11a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10' stroke='%23fff' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='12' cy='22' r='2.2' fill='%23f0a202'/%3E%3Ccircle cx='20' cy='22' r='2.2' fill='%23f0a202'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- Ícones reutilizados (SVG sprite) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-bus" viewBox="0 0 24 24"><path d="M5 16V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v9M5 11h14M5 16h14v2a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H8v1a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="14" r="1" fill="currentColor"/><circle cx="15.5" cy="14" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 7h12l-3-3M17 17H5l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><path d="M7 4v8a2 2 0 0 0 2 2h7M7 18h10M9 14v6M16 14v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a2 2 0 0 0 0-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 6v12" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 5 12 2.5-6h4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <header class="topo">
+    <div class="topo-interno">
+      <a class="marca" href="#buscar" data-aba="buscar">
+        <span class="marca-icone"><svg><use href="#i-bus"/></svg></span>
+        <span class="marca-texto">Rota Certa<small>comparador de passagens rodoviárias</small></span>
+      </a>
+      <nav class="abas" aria-label="Seções">
+        <a href="#buscar" data-aba="buscar" class="aba ativa"><svg><use href="#i-search"/></svg>Buscar passagens</a>
+        <a href="#reservas" data-aba="reservas" class="aba"><svg><use href="#i-ticket"/></svg>Minhas reservas <span id="contador-reservas" class="contador" hidden>0</span></a>
+        <a href="#painel" data-aba="painel" class="aba"><svg><use href="#i-pulse"/></svg>Painel técnico</a>
+        <a href="#experimentos" data-aba="experimentos" class="aba"><svg><use href="#i-chart"/></svg>Experimentos</a>
+      </nav>
+      <button id="status-sistema" class="status-sistema" type="button" title="Situação das empresas vista pelo backend">
+        <span class="ponto"></span><span class="rotulo">verificando…</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="faixa-academica">
+    Projeto acadêmico — Sistemas Distribuídos · UNIFESSPA/FACSI · Grupo II. Empresas, horários e preços são <strong>simulados</strong>.
+  </div>
+
+  <main>
+    <!-- ================================================================ BUSCAR -->
+    <section id="aba-buscar" class="aba-conteudo ativa">
+      <div class="hero">
+        <div class="hero-texto">
+          <h1>Compare passagens de ônibus em <span>4 empresas</span> de uma vez.</h1>
+          <p>Consultamos Viação Marabá, TransBrasil, Expresso Pará e Rodoviária Sul ao mesmo tempo. Se alguma não responder, você continua vendo as outras.</p>
+        </div>
+
+        <form id="form-busca" class="busca" autocomplete="off" novalidate>
+          <div class="campo campo-cidade">
+            <label for="origem">Saindo de</label>
+            <input id="origem" name="origem" list="cidades" required placeholder="Cidade de origem" value="Marabá">
+          </div>
+          <button type="button" id="inverter" class="botao-inverter" title="Inverter origem e destino" aria-label="Inverter origem e destino"><svg><use href="#i-swap"/></svg></button>
+          <div class="campo campo-cidade">
+            <label for="destino">Indo para</label>
+            <input id="destino" name="destino" list="cidades" required placeholder="Cidade de destino" value="Belém">
+          </div>
+          <div class="campo campo-data">
+            <label for="data">Data da viagem</label>
+            <input id="data" name="data" type="date" required>
+          </div>
+          <button type="submit" class="botao-primario botao-buscar"><svg><use href="#i-search"/></svg><span>Buscar</span></button>
+          <div class="busca-opcoes">
+            <span class="opcoes-rotulo">Estratégia de consulta às empresas:</span>
+            <label class="pilula-opcao"><input type="radio" name="modo" value="concorrente" checked><span>Concorrente <em>(todas ao mesmo tempo)</em></span></label>
+            <label class="pilula-opcao"><input type="radio" name="modo" value="sequencial"><span>Sequencial <em>(uma por vez)</em></span></label>
+          </div>
+          <datalist id="cidades">
+            <option value="Marabá"><option value="Belém"><option value="Parauapebas"><option value="Santarém">
+            <option value="Altamira"><option value="Castanhal"><option value="Redenção"><option value="Tucuruí">
+            <option value="Imperatriz"><option value="Palmas">
+          </datalist>
+          <p class="dica-rotas">Rotas com horários cadastrados: Marabá ⇄ Belém e Marabá → Parauapebas. Para outras cidades cada empresa gera horários próprios.</p>
+        </form>
+      </div>
+
+      <div id="area-resultados" class="resultados" hidden>
+        <div id="carregando" class="carregando" hidden>
+          <div class="carregando-topo">
+            <span class="spinner"></span>
+            <div><strong>Consultando as empresas…</strong><span id="cronometro" class="cronometro">0,0 s</span></div>
+          </div>
+          <div class="carregando-empresas" id="carregando-empresas"></div>
+        </div>
+
+        <div id="erro-busca" class="alerta alerta-erro" hidden></div>
+
+        <div id="conteudo-resultados" hidden>
+          <div class="resumo-busca">
+            <div>
+              <h2 id="titulo-rota">Marabá → Belém</h2>
+              <p id="subtitulo-rota" class="sutil"></p>
+            </div>
+            <div class="metricas-busca" id="metricas-busca"></div>
+          </div>
+
+          <div id="alerta-parcial" class="alerta alerta-aviso" hidden></div>
+
+          <h3 class="titulo-secao">Situação de cada empresa nesta consulta</h3>
+          <div id="empresas-consulta" class="empresas-consulta"></div>
+
+          <div class="barra-filtros">
+            <div class="ordenacao" role="group" aria-label="Ordenar por">
+              <span>Ordenar por</span>
+              <button type="button" data-ordem="preco" class="ativo">Menor preço</button>
+              <button type="button" data-ordem="saida">Horário de saída</button>
+              <button type="button" data-ordem="duracao">Menor duração</button>
+            </div>
+            <div id="filtro-empresas" class="filtro-empresas"></div>
+          </div>
+
+          <div id="lista-viagens" class="lista-viagens"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ RESERVAS -->
+    <section id="aba-reservas" class="aba-conteudo">
+      <div class="cabecalho-pagina">
+        <div>
+          <h1>Minhas reservas</h1>
+          <p class="sutil">As reservas ficam guardadas na empresa que vende a passagem. Este navegador guarda apenas os localizadores.</p>
+        </div>
+        <button type="button" id="atualizar-reservas" class="botao-secundario">Atualizar situação</button>
+      </div>
+      <div id="lista-reservas" class="lista-reservas"></div>
+    </section>
+
+    <!-- ================================================================ PAINEL -->
+    <section id="aba-painel" class="aba-conteudo">
+      <div class="cabecalho-pagina">
+        <div>
+          <h1>Painel técnico</h1>
+          <p class="sutil">Estado real dos 4 serviços, Circuit Breakers e eventos do backend, atualizado a cada segundo. Os controles alteram de verdade o comportamento dos processos.</p>
+        </div>
+        <div class="painel-acoes">
+          <button type="button" id="consulta-teste" class="botao-primario pequeno">Disparar consulta de teste</button>
+          <button type="button" id="rajada-teste" class="botao-secundario pequeno" title="Envia 5 consultas, uma após a outra">Disparar 5 consultas</button>
+          <button type="button" id="restaurar-tudo" class="botao-secundario pequeno">Restaurar tudo ao normal</button>
+        </div>
+      </div>
+
+      <div id="painel-geral" class="painel-geral"></div>
+      <div id="resultado-teste" class="resultado-teste" hidden></div>
+
+      <div id="painel-servicos" class="painel-servicos"></div>
+
+      <div class="painel-inferior">
+        <div class="cartao eventos">
+          <div class="cartao-topo">
+            <h3>Registro de eventos do backend</h3>
+            <div class="filtros-eventos">
+              <select id="filtro-evento-servico" aria-label="Filtrar por serviço"><option value="">Todos os serviços</option></select>
+              <select id="filtro-evento-tipo" aria-label="Filtrar por tipo">
+                <option value="">Todos os tipos</option>
+                <option value="consulta">consulta</option><option value="chamada">chamada</option>
+                <option value="tentativa_falhou">tentativa_falhou</option><option value="retry">retry</option>
+                <option value="timeout">timeout</option><option value="circuito">circuito</option>
+                <option value="chamada_bloqueada">chamada_bloqueada</option><option value="disponibilidade">disponibilidade</option>
+                <option value="simulacao">simulacao</option><option value="reserva">reserva</option>
+              </select>
+              <label class="check"><input type="checkbox" id="pausar-eventos"> pausar</label>
+            </div>
+          </div>
+          <div id="lista-eventos" class="lista-eventos" aria-live="polite"></div>
+        </div>
+
+        <div class="cartao configuracao">
+          <h3>Parâmetros de tolerância a falhas</h3>
+          <form id="form-config" class="form-config">
+            <label>Timeout por tentativa (s)<input type="number" step="0.1" min="0.1" max="30" name="timeout_s"></label>
+            <label>Tentativas por chamada<input type="number" step="1" min="1" max="5" name="max_tentativas"></label>
+            <label>Backoff inicial (s)<input type="number" step="0.05" min="0" max="5" name="backoff_base_s"></label>
+            <label>Orçamento por chamada (s)<input type="number" step="0.1" min="0.1" max="60" name="orcamento_s"></label>
+            <label>Falhas para abrir o circuito<input type="number" step="1" min="1" max="50" name="cb_limite_falhas"></label>
+            <label>Tempo com circuito aberto (s)<input type="number" step="1" min="1" max="600" name="cb_tempo_aberto_s"></label>
+            <button type="submit" class="botao-secundario pequeno">Aplicar</button>
+          </form>
+          <div class="legenda-cb">
+            <h4>Como o Circuit Breaker funciona</h4>
+            <ol>
+              <li><b class="t-closed">CLOSED</b>: chamadas passam; falhas seguidas são contadas.</li>
+              <li><b class="t-open">OPEN</b>: atingido o limite, as chamadas são bloqueadas sem usar a rede.</li>
+              <li><b class="t-half">HALF_OPEN</b>: terminado o tempo de espera, a próxima consulta testa o serviço. Sucesso → CLOSED; falha → OPEN.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ EXPERIMENTOS -->
+    <section id="aba-experimentos" class="aba-conteudo">
+      <div class="cabecalho-pagina">
+        <div>
+          <h1>Experimentos</h1>
+          <p class="sutil">Gráficos gerados a partir dos dados coletados pelo script <code>experimentos/executar_experimentos.py</code>.</p>
+        </div>
+        <a class="botao-secundario" href="/experimentos/RELATORIO.md" target="_blank" id="link-relatorio" hidden>Abrir relatório (Markdown)</a>
+      </div>
+      <div class="cartao instrucoes-exp">
+        <h3>Como executar</h3>
+        <p>Com os serviços e o backend no ar, em outro terminal na pasta do projeto:</p>
+        <pre><code>./executar_experimentos.sh          # Linux/macOS  (ou: executar_experimentos.bat no Windows)</code></pre>
+        <p>O script executa os 6 experimentos do enunciado, grava os CSVs em <code>experimentos/resultados/</code>, gera os gráficos em <code>experimentos/graficos/</code> e o relatório <code>experimentos/RELATORIO.md</code>.</p>
+      </div>
+      <div id="galeria-graficos" class="galeria-graficos"></div>
+    </section>
+  </main>
+
+  <!-- ================================================================ MODAL DE RESERVA -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-fundo" data-fechar></div>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button type="button" class="modal-fechar" data-fechar aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+      <div id="modal-conteudo"></div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <footer class="rodape">
+    <span>Rota Certa · Trabalho 2 de Sistemas Distribuídos — Frontend (:8080) → Backend REST (:8000) → 4 serviços REST independentes (:5001–5004)</span>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/busca.js"></script>
+  <script src="js/reservas.js"></script>
+  <script src="js/painel.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

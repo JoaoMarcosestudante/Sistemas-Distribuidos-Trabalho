@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="470" viewBox="0 0 820 470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Experimento 4 — Circuit Breaker do Serviço 4 (Rodoviária Sul) ao longo do tempo">
+<title>Experimento 4 — Circuit Breaker do Serviço 4 (Rodoviária Sul) ao longo do tempo</title>
+<rect width="820" height="470" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="650">Experimento 4 — Circuit Breaker do Serviço 4 (Rodoviária Sul) ao longo do tempo</text>
+<text x="24.0" y="55.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="400">Faixa = estado do circuito; pontos = tempo gasto com o serviço 4 em cada consulta</text>
+<line x1="80" x2="790" y1="400.0" y2="400.0" stroke="#c2c2c2" stroke-width="1"/>
+<text x="72.0" y="404.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="80" x2="790" y1="337.5" y2="337.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="72.0" y="341.5" font-size="11" fill="#666666" text-anchor="end" font-weight="400">200</text>
+<line x1="80" x2="790" y1="275.0" y2="275.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="72.0" y="279.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">400</text>
+<line x1="80" x2="790" y1="212.5" y2="212.5" stroke="#e7e7e7" stroke-width="1"/>
+<text x="72.0" y="216.5" font-size="11" fill="#666666" text-anchor="end" font-weight="400">600</text>
+<line x1="80" x2="790" y1="150.0" y2="150.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="72.0" y="154.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">800</text>
+<text x="28.0" y="275.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="400" transform="rotate(-90 28.0 275.0)">Tempo gasto com o S4 (ms)</text>
+<rect x="81.0" y="104" width="77.9" height="24" rx="4" fill="#0aac23"><title>CLOSED de 0,0 s a 3,0 s</title></rect>
+<text x="120.0" y="120.5" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">CLOSED</text>
+<rect x="160.9" y="104" width="271.6" height="24" rx="4" fill="#dc3c3d"><title>OPEN de 3,0 s a 13,3 s</title></rect>
+<text x="296.7" y="120.5" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">OPEN</text>
+<rect x="434.5" y="104" width="2.0" height="24" rx="4" fill="#fbb315"><title>HALF-OPEN de 13,3 s a 13,3 s</title></rect>
+<text x="434.5" y="98.0" font-size="10" fill="#191919" text-anchor="middle" font-weight="700">HALF-OPEN</text>
+<rect x="434.8" y="104" width="272.1" height="24" rx="4" fill="#dc3c3d"><title>OPEN de 13,3 s a 23,6 s</title></rect>
+<text x="570.9" y="120.5" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">OPEN</text>
+<rect x="708.9" y="104" width="2.0" height="24" rx="4" fill="#fbb315"><title>HALF-OPEN de 23,6 s a 23,6 s</title></rect>
+<text x="708.9" y="98.0" font-size="10" fill="#191919" text-anchor="middle" font-weight="700">HALF-OPEN</text>
+<rect x="709.2" y="104" width="79.8" height="24" rx="4" fill="#0aac23"><title>CLOSED de 23,6 s a 26,6 s</title></rect>
+<text x="749.1" y="120.5" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">CLOSED</text>
+<text x="80.0" y="96.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">Estado do circuito</text>
+<line x1="543.3" x2="543.3" y1="144" y2="400" stroke="#191919" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="548.3" y="156.0" font-size="11" fill="#191919" text-anchor="start" font-weight="600">serviço restaurado (t = 17,4 s)</text>
+<circle cx="80.3" cy="194.0" r="5" fill="#dc3c3d" stroke="#fff" stroke-width="2"><title>t=0,0 s · Falhou (503 após retries) · 3 tentativa(s) · 659,3 ms</title></circle>
+<circle cx="111.2" cy="186.8" r="5" fill="#dc3c3d" stroke="#fff" stroke-width="2"><title>t=1,2 s · Falhou (503 após retries) · 3 tentativa(s) · 682,1 ms</title></circle>
+<circle cx="143.1" cy="202.8" r="5" fill="#dc3c3d" stroke="#fff" stroke-width="2"><title>t=2,4 s · Falhou (503 após retries) · 3 tentativa(s) · 631,2 ms</title></circle>
+<rect x="168.7" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=3,5 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="182.6" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=4,0 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="196.2" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=4,5 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="210.0" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=5,0 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="223.6" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=5,6 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="237.5" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=6,1 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="251.1" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=6,6 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="264.7" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=7,1 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="278.5" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=7,6 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="292.1" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=8,1 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="305.7" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=8,6 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="319.5" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=9,2 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="333.1" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=9,7 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="347.0" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=10,2 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="360.6" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=10,7 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="374.4" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=11,2 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="388.0" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=11,7 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="401.6" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=12,2 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="415.4" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=12,8 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<circle cx="433.5" cy="399.2" r="5" fill="#dc3c3d" stroke="#fff" stroke-width="2"><title>t=13,3 s · Falhou (503 após retries) · 1 tentativa(s) · 2,7 ms · chamada de teste HALF-OPEN</title></circle>
+<circle cx="433.5" cy="399.2" r="10" fill="none" stroke="#191919" stroke-width="1.5"/>
+<rect x="442.6" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=13,8 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="456.5" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=14,3 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="470.3" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=14,8 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="483.9" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=15,3 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="497.5" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=15,8 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="511.4" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=16,4 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="524.9" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=16,9 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="538.8" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=17,4 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="552.7" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=17,9 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="566.2" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=18,4 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="580.1" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=18,9 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="593.7" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=19,4 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="607.5" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=20,0 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="621.1" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=20,5 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="635.0" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=21,0 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="648.6" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=21,5 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="662.4" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=22,0 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="676.0" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=22,5 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<rect x="689.6" y="395.5" width="9" height="9" rx="2" fill="#f18a59" stroke="#fff" stroke-width="2"><title>t=23,1 s · Bloqueada pelo circuito (sem rede) · 0 tentativa(s) · 0,0 ms</title></rect>
+<path d="M707.9,392.6 l6,6 l-6,6 l-6,-6 Z" fill="#0aac23" stroke="#fff" stroke-width="1.5"><title>t=23,6 s · Respondeu · 1 tentativa(s) · 4,6 ms · chamada de teste HALF-OPEN</title></path>
+<circle cx="707.9" cy="398.6" r="10" fill="none" stroke="#191919" stroke-width="1.5"/>
+<path d="M721.8,392.8 l6,6 l-6,6 l-6,-6 Z" fill="#0aac23" stroke="#fff" stroke-width="1.5"><title>t=24,1 s · Respondeu · 1 tentativa(s) · 3,8 ms</title></path>
+<path d="M735.4,392.8 l6,6 l-6,6 l-6,-6 Z" fill="#0aac23" stroke="#fff" stroke-width="1.5"><title>t=24,6 s · Respondeu · 1 tentativa(s) · 3,8 ms</title></path>
+<path d="M749.2,392.2 l6,6 l-6,6 l-6,-6 Z" fill="#0aac23" stroke="#fff" stroke-width="1.5"><title>t=25,1 s · Respondeu · 1 tentativa(s) · 5,8 ms</title></path>
+<path d="M762.8,392.8 l6,6 l-6,6 l-6,-6 Z" fill="#0aac23" stroke="#fff" stroke-width="1.5"><title>t=25,6 s · Respondeu · 1 tentativa(s) · 3,9 ms</title></path>
+<path d="M776.7,392.5 l6,6 l-6,6 l-6,-6 Z" fill="#0aac23" stroke="#fff" stroke-width="1.5"><title>t=26,1 s · Respondeu · 1 tentativa(s) · 4,8 ms</title></path>
+<text x="80.0" y="418.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">0 s</text>
+<text x="213.2" y="418.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">5 s</text>
+<text x="346.4" y="418.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">10 s</text>
+<text x="479.6" y="418.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">15 s</text>
+<text x="612.8" y="418.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">20 s</text>
+<text x="746.0" y="418.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">25 s</text>
+<text x="435.0" y="438.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="400">Tempo desde o início das falhas (s) — anel preto = chamada de teste do HALF-OPEN</text>
+<rect x="24" y="68" width="12" height="12" rx="3" fill="#dc3c3d"/>
+<text x="42.0" y="78.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Falhou (503 após retries)</text>
+<rect x="229.0" y="68" width="12" height="12" rx="3" fill="#f18a59"/>
+<text x="247.0" y="78.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Bloqueada pelo circuito (sem rede)</text>
+<rect x="493.4" y="68" width="12" height="12" rx="3" fill="#0aac23"/>
+<text x="511.4" y="78.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Respondeu</text>
+</svg>

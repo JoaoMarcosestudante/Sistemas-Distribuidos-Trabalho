@@ -1,0 +1,58 @@
+{
+  "ultima_execucao": {
+    "executado_em": "2026-12-11T22:15:45",
+    "python": "3.14.9",
+    "sistema_operacional": "Linux-6.16.3-76061603-generic-x86_64-with-glibc2.44",
+    "processadores": 16,
+    "backend": "http://127.0.0.1:8000",
+    "data_consultada": "2026-12-25",
+    "repeticoes": 5,
+    "configuracao_padrao": {
+      "timeout_s": 2.0,
+      "max_tentativas": 3,
+      "backoff_base_s": 0.2,
+      "orcamento_s": 3.5,
+      "cb_limite_falhas": 3,
+      "cb_tempo_aberto_s": 10.0
+    },
+    "experimentos": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "duracao_s": 279.9,
+    "eventos_registrados": 4750
+  },
+  "execucoes": [
+    {
+      "executado_em": "2026-12-11T22:15:45",
+      "python": "3.14.9",
+      "sistema_operacional": "Linux-6.16.3-76061603-generic-x86_64-with-glibc2.44",
+      "processadores": 16,
+      "backend": "http://127.0.0.1:8000",
+      "data_consultada": "2026-12-25",
+      "repeticoes": 5,
+      "configuracao_padrao": {
+        "timeout_s": 2.0,
+        "max_tentativas": 3,
+        "backoff_base_s": 0.2,
+        "orcamento_s": 3.5,
+        "cb_limite_falhas": 3,
+        "cb_tempo_aberto_s": 10.0
+      },
+      "experimentos": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "duracao_s": 279.9,
+      "eventos_registrados": 4750
+    }
+  ]
+}

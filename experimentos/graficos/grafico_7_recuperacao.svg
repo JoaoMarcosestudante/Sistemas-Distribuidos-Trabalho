@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Experimento 6 — Recuperação do Serviço 1 sem reiniciar o backend">
+<title>Experimento 6 — Recuperação do Serviço 1 sem reiniciar o backend</title>
+<rect width="820" height="330" fill="#ffffff"/>
+<text x="24.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="650">Experimento 6 — Recuperação do Serviço 1 sem reiniciar o backend</text>
+<text x="24.0" y="55.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="400">Cada célula é uma consulta (a cada ≈ 0,5 s). Faixa cinza = porta do serviço fechada (queda real de 8 s)</text>
+<text x="158.0" y="136.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="650">CB aberto por 10 s</text>
+<rect x="206.6" y="114" width="281.8" height="36" fill="#e9e9e9"><title>Porta fechada de 1,0 s a 9,0 s</title></rect>
+<text x="695.9" y="166.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="600">voltou em t=14,9 s (+5,9 s)</text>
+<rect x="171.0" y="120" width="16.3" height="24" rx="3" fill="#0aac23"><title>t=0,0 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="189.3" y="120" width="16.3" height="24" rx="3" fill="#0aac23"><title>t=0,5 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="207.6" y="120" width="16.7" height="24" rx="3" fill="#0aac23"><title>t=1,0 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="226.3" y="120" width="39.9" height="24" rx="3" fill="#dc3c3d"><title>t=1,6 s · Fora do ar (conexão recusada) · 3 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="268.2" y="120" width="39.2" height="24" rx="3" fill="#dc3c3d"><title>t=2,8 s · Fora do ar (conexão recusada) · 3 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="309.4" y="120" width="38.9" height="24" rx="3" fill="#dc3c3d"><title>t=3,9 s · Fora do ar (conexão recusada) · 3 tentativa(s) · circuito OPEN</title></rect>
+<rect x="350.3" y="120" width="16.3" height="24" rx="3" fill="#f18a59"><title>t=5,1 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="368.6" y="120" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=5,6 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="386.6" y="120" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=6,1 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="404.6" y="120" width="16.3" height="24" rx="3" fill="#f18a59"><title>t=6,6 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="422.9" y="120" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=7,2 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="440.8" y="120" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=7,7 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="458.8" y="120" width="16.3" height="24" rx="3" fill="#f18a59"><title>t=8,2 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="477.1" y="120" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=8,7 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="495.1" y="120" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=9,2 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="513.1" y="120" width="16.3" height="24" rx="3" fill="#f18a59"><title>t=9,7 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="531.4" y="120" width="16.3" height="24" rx="3" fill="#f18a59"><title>t=10,2 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="549.7" y="120" width="18.8" height="24" rx="3" fill="#f18a59"><title>t=10,8 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="570.5" y="120" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=11,3 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="588.4" y="120" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=11,8 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="606.4" y="120" width="16.3" height="24" rx="3" fill="#f18a59"><title>t=12,4 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="624.7" y="120" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=12,9 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="642.7" y="120" width="16.3" height="24" rx="3" fill="#f18a59"><title>t=13,4 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="661.0" y="120" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=13,9 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="679.0" y="120" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=14,4 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="696.9" y="120" width="16.3" height="24" rx="3" fill="#0aac23"><title>t=14,9 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="715.3" y="120" width="16.3" height="24" rx="3" fill="#0aac23"><title>t=15,4 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="733.6" y="120" width="16.3" height="24" rx="3" fill="#0aac23"><title>t=16,0 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="751.9" y="120" width="16.0" height="24" rx="3" fill="#0aac23"><title>t=16,5 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="769.9" y="120" width="15.6" height="24" rx="3" fill="#0aac23"><title>t=17,0 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<text x="158.0" y="216.0" font-size="12.5" fill="#191919" text-anchor="end" font-weight="650">CB aberto por 3 s</text>
+<rect x="206.6" y="194" width="281.8" height="36" fill="#e9e9e9"><title>Porta fechada de 1,0 s a 9,0 s</title></rect>
+<text x="549.8" y="246.0" font-size="10.5" fill="#191919" text-anchor="middle" font-weight="600">voltou em t=10,8 s (+1,7 s)</text>
+<rect x="171.0" y="200" width="16.0" height="24" rx="3" fill="#0aac23"><title>t=0,0 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="189.0" y="200" width="16.7" height="24" rx="3" fill="#0aac23"><title>t=0,5 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="207.6" y="200" width="16.3" height="24" rx="3" fill="#0aac23"><title>t=1,0 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="226.0" y="200" width="39.9" height="24" rx="3" fill="#dc3c3d"><title>t=1,6 s · Fora do ar (conexão recusada) · 3 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="267.9" y="200" width="39.9" height="24" rx="3" fill="#dc3c3d"><title>t=2,8 s · Fora do ar (conexão recusada) · 3 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="309.8" y="200" width="39.9" height="24" rx="3" fill="#dc3c3d"><title>t=3,9 s · Fora do ar (conexão recusada) · 3 tentativa(s) · circuito OPEN</title></rect>
+<rect x="351.7" y="200" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=5,1 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="369.7" y="200" width="16.3" height="24" rx="3" fill="#f18a59"><title>t=5,6 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="388.0" y="200" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=6,2 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="406.0" y="200" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=6,7 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="423.9" y="200" width="16.3" height="24" rx="3" fill="#f18a59"><title>t=7,2 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="442.2" y="200" width="16.0" height="24" rx="3" fill="#dc3c3d"><title>t=7,7 s · Fora do ar (conexão recusada) · 1 tentativa(s) · circuito OPEN</title></rect>
+<rect x="460.2" y="200" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=8,2 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="478.2" y="200" width="16.3" height="24" rx="3" fill="#f18a59"><title>t=8,7 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="496.5" y="200" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=9,2 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="514.5" y="200" width="16.0" height="24" rx="3" fill="#f18a59"><title>t=9,8 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="532.4" y="200" width="16.3" height="24" rx="3" fill="#f18a59"><title>t=10,3 s · Bloqueada pelo circuito · 0 tentativa(s) · circuito OPEN</title></rect>
+<rect x="550.8" y="200" width="16.3" height="24" rx="3" fill="#0aac23"><title>t=10,8 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="569.1" y="200" width="16.0" height="24" rx="3" fill="#0aac23"><title>t=11,3 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="587.0" y="200" width="16.3" height="24" rx="3" fill="#0aac23"><title>t=11,8 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="605.4" y="200" width="16.0" height="24" rx="3" fill="#0aac23"><title>t=12,3 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<rect x="623.3" y="200" width="15.6" height="24" rx="3" fill="#0aac23"><title>t=12,8 s · Respondeu · 1 tentativa(s) · circuito CLOSED</title></rect>
+<text x="170.0" y="290.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">0 s</text>
+<text x="240.5" y="290.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">2 s</text>
+<text x="310.9" y="290.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">4 s</text>
+<text x="381.4" y="290.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">6 s</text>
+<text x="451.8" y="290.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">8 s</text>
+<text x="522.3" y="290.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">10 s</text>
+<text x="592.7" y="290.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">12 s</text>
+<text x="663.2" y="290.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">14 s</text>
+<text x="733.6" y="290.0" font-size="10.5" fill="#666666" text-anchor="middle" font-weight="400">16 s</text>
+<text x="480.0" y="310.0" font-size="11.5" fill="#666666" text-anchor="middle" font-weight="400">Tempo desde o início do experimento (s)</text>
+<rect x="24" y="72" width="12" height="12" rx="3" fill="#0aac23"/>
+<text x="42.0" y="82.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Respondeu</text>
+<rect x="123.4" y="72" width="12" height="12" rx="3" fill="#dc3c3d"/>
+<text x="141.4" y="82.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Fora do ar (conexão recusada)</text>
+<rect x="354.79999999999995" y="72" width="12" height="12" rx="3" fill="#f18a59"/>
+<text x="372.8" y="82.0" font-size="12" fill="#191919" text-anchor="start" font-weight="400">Bloqueada pelo circuito</text>
+</svg>
