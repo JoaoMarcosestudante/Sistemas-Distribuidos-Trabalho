@@ -142,6 +142,9 @@ Trecho de `GET /api/monitoramento`:
 }
 ```
 
+O campo `persistencia_log` mostra o estado da gravação do log em disco:
+`{"gravados", "pendentes", "nao_persistidos", "erros_escrita", "ultimo_erro", "escritor_ativo"}`.
+
 `disponibilidade` (visão do backend): `disponivel`, `lento`, `instavel`, `indisponivel`, `fora_do_ar`,
 `circuito_aberto`, `recuperando` (HALF-OPEN).
 

@@ -152,6 +152,25 @@ Eventos estruturados (JSON) em memória (últimos 20.000, em `GET /api/monitoram
 (`backend/logs/eventos.jsonl`, um JSON por linha). Os experimentos salvam também
 `experimentos/resultados/eventos_experimentos.jsonl`.
 
+**Gravação em disco sem bloquear o event loop.**
+- `registrar()` monta o evento, guarda na memória e o coloca numa fila, sob o mesmo lock que atribui o `id`.
+  Uma **thread escritora** única grava as linhas em lotes, a cada ≈ 50 ms, com o arquivo aberto e um
+  `flush` por lote.
+- **Ordem:** a ordem no arquivo é sempre a ordem dos `id`s, porque a entrada na fila acontece sob o lock do
+  `id` e há um só escritor.
+- **Painel:** continua vendo cada evento na hora, porque a memória é atualizada antes da fila.
+- **Encerramento:** o backend esvazia a fila e espera o escritor; "Backend encerrado" é sempre a última
+  linha.
+- **Falhas de disco:** não derrubam o backend nem a thread. O lote é tentado 3 vezes; se ainda falhar, os
+  eventos são contados como não persistidos e o problema é avisado no `stderr`.
+- **Diagnóstico:** o estado da gravação aparece em `GET /api/monitoramento`, no campo `persistencia_log`
+  (gravados, pendentes, não persistidos, erros).
+
+**Por que mudar:** gravar de forma síncrona exigia abrir e fechar o arquivo a cada evento, dentro do event
+loop. No Windows isso custava ≈ 1,1 ms por evento. Com o custo de disco do Windows emulado, a troca para
+gravação assíncrona levou 25 consultas simultâneas de 410 ms para 258 ms (vazão de 47,6 para 81,8
+consultas/s). No Linux, onde o disco é barato, o efeito ficou dentro da variação normal das medições.
+
 | Campo exigido pelo enunciado | Onde está |
 |---|---|
 | serviço consultado | `servico_id`, `servico` |

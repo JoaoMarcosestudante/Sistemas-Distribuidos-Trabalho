@@ -306,6 +306,9 @@ está fora do ar (conexão recusada) após 3 tentativas”.
   - no Painel técnico;
   - em `GET /api/monitoramento/eventos`;
   - no arquivo `backend/logs/eventos.jsonl`.
+- A gravação no arquivo é feita por uma thread separada, em lotes, para não travar as buscas. A ordem dos
+  eventos é preservada, e no encerramento tudo o que estava pendente é gravado. Detalhes em
+  `docs/tolerancia_a_falhas.md`, seção 5.
 
 ### 5.6 Isolamento entre empresas (bulkhead)
 
@@ -325,22 +328,23 @@ está fora do ar (conexão recusada) após 3 tentativas”.
 # ou: .venv/bin/python -m pytest -v
 ```
 
-- Leva ≈ 25 segundos. Resultado atual: **44 passed**.
+- Leva ≈ 25 segundos. Resultado atual: **50 passed**.
 - Os testes sobem **uma cópia própria do sistema** em outras portas (15001–15004, 18000, 18080), com timeout de
   1 s e circuito de 2 s para ficarem rápidos. **Podem rodar com a aplicação principal aberta.**
 - Para rodar um teste só: `.venv/bin/python -m pytest -v -k circuit_breaker`.
 
 ### O que é testado
 
-**Testes de unidade** (`tests/test_unidade_resiliencia.py`, 16 testes, sem rede):
+**Testes de unidade** (`tests/test_unidade_resiliencia.py`, 25 casos, sem rede):
 
 | Grupo | Testes |
 |---|---|
 | Circuit Breaker | abre após o limite; sucesso zera o contador; OPEN bloqueia; HALF-OPEN libera só 1 teste; teste OK fecha; teste com falha reabre e reinicia o cronômetro; transições registradas |
 | Retry / timeout | recupera falha transitória; respeita o limite; repete conexão recusada; **não** repete timeout; erro 4xx não é falha nem é repetido; circuito aberto não usa a rede; resposta que não é JSON é inválida; sobrecarga local não abre o circuito |
 | Configuração | valores inválidos são rejeitados |
+| Registro de eventos (log) | gravação em ordem de `id` com várias threads; formato da linha JSONL; `registrar()` não espera o disco; o encerramento esvazia a fila e pode ser chamado de novo; evento depois do encerramento também é gravado; falha de disco não derruba nem mata o escritor |
 
-**Testes de integração** (`tests/test_integracao.py`, 28 testes, com os 6 processos reais):
+**Testes de integração** (`tests/test_integracao.py`, 25 testes, com os 6 processos reais):
 
 | Grupo | O que verifica |
 |---|---|
@@ -517,7 +521,7 @@ Os diagramas estão em **Mermaid**: o GitHub desenha automaticamente ao abrir os
 - [x] 6 experimentos com dados reais, tabelas e 7 gráficos (o mínimo era 3)
 - [x] Diagramas: casos de uso, arquitetura, sequência e estados do Circuit Breaker
 - [x] Endpoints e formatos de mensagem documentados
-- [x] 44 testes automatizados passando
+- [x] 50 testes automatizados passando
 - [x] Scripts de um comando para Linux/macOS e Windows
 - [x] Roteiro de demonstração
 - [x] Trabalho 1 preservado em `trabalho1/`

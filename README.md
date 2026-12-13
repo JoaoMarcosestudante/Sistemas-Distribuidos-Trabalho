@@ -63,7 +63,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt   # Windows: .
 Os testes sobem **sua própria cópia** do sistema em portas separadas (15001–15004, 18000, 18080), então podem
 rodar com a aplicação principal aberta. Cobrem:
 
-- **unidade:** os 3 estados do Circuit Breaker, retry, timeout, orçamento, idempotência e configuração;
+- **unidade:** os 3 estados do Circuit Breaker, retry, timeout, orçamento, idempotência, configuração e a gravação assíncrona do log de eventos;
 - **integração** (processos reais): consulta normal, timeout, latência, HTTP 503, queda real com recuperação,
   todos fora, retry recuperando, ciclo completo do Circuit Breaker, reservas (inclusive retry sem duplicar),
   validações, 20 requisições simultâneas, registro de eventos, CORS e proteção das rotas administrativas.

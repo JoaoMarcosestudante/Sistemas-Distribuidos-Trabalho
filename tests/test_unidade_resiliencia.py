@@ -245,3 +245,109 @@ def test_sobrecarga_local_do_pool_nao_abre_o_circuito(tmp_path):
     assert r.tentativas == 1                       # não é repetida
     assert cliente.circuitos[1].estado == FECHADO  # a culpa não é do serviço
     assert registro.metricas[1].falhas == 1
+
+
+# ============================================================================
+# REGISTRO DE EVENTOS (persistência assíncrona em eventos.jsonl)
+# ============================================================================
+import json as _json
+import threading as _threading
+import time as _time
+
+SERVICO_TESTE = {"id": 1, "nome": "Viação Marabá"}
+
+
+def _linhas(registro):
+    with open(registro.caminho_arquivo, encoding="utf-8") as arquivo:
+        return [_json.loads(linha) for linha in arquivo]
+
+
+def test_registro_grava_em_ordem_de_id_com_varias_threads(tmp_path, capsys):
+    registro = Registro(str(tmp_path), [1])
+
+    def produzir():
+        for i in range(250):
+            registro.registrar("chamada", "evento {}".format(i), servico=SERVICO_TESTE, tempo_ms=1.5)
+
+    threads = [_threading.Thread(target=produzir) for _ in range(4)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert registro.encerrar()
+    linhas = _linhas(registro)
+    assert [e["id"] for e in linhas] == list(range(1, 1001))      # completo e na ordem dos ids
+    assert linhas == registro.eventos(apos_id=0, limite=5000)     # idêntico ao que está na memória
+    assert registro.estado_persistencia()["gravados"] == 1000
+
+
+def test_registro_mantem_o_formato_da_linha_jsonl(tmp_path, capsys):
+    registro = Registro(str(tmp_path), [1])
+    evento = registro.registrar("chamada", "Conexão recusada", nivel="erro", servico=SERVICO_TESTE,
+                                tempo_ms=2.5, tentativas=3)
+    registro.encerrar()
+    with open(registro.caminho_arquivo, encoding="utf-8") as arquivo:
+        assert arquivo.read() == _json.dumps(evento, ensure_ascii=False) + "\n"   # UTF-8, uma linha por evento
+
+
+def test_registrar_nao_espera_o_disco_e_o_evento_ja_esta_na_memoria(tmp_path, capsys):
+    registro = Registro(str(tmp_path), [1])
+    liberar = _threading.Event()
+    gravar_original = registro._gravar_lote
+
+    def gravar_lento(arquivo, eventos, fechar=False):
+        liberar.wait(5)                      # simula um disco travado
+        return gravar_original(arquivo, eventos, fechar)
+
+    registro._gravar_lote = gravar_lento
+    inicio = _time.perf_counter()
+    for i in range(50):
+        registro.registrar("chamada", "evento {}".format(i), servico=SERVICO_TESTE)
+    assert _time.perf_counter() - inicio < 0.5         # não bloqueou esperando o disco
+    assert registro.ultimo_id() == 50
+    assert len(registro.eventos(apos_id=0, limite=100)) == 50   # o painel já enxerga tudo
+    liberar.set()
+    assert registro.encerrar()
+    assert [e["id"] for e in _linhas(registro)] == list(range(1, 51))
+
+
+def test_encerrar_drena_a_fila_e_e_idempotente(tmp_path, capsys):
+    registro = Registro(str(tmp_path), [1])
+    for i in range(300):
+        registro.registrar("chamada", "evento {}".format(i))
+    registro.registrar("sistema", "Backend encerrado")
+    assert registro.encerrar()
+    assert registro.encerrar()                          # segunda chamada não trava nem falha
+    linhas = _linhas(registro)
+    assert len(linhas) == 301 and linhas[-1]["mensagem"] == "Backend encerrado"
+    assert registro.estado_persistencia()["escritor_ativo"] is False
+
+
+def test_evento_depois_do_encerramento_tambem_e_gravado_em_ordem(tmp_path, capsys):
+    registro = Registro(str(tmp_path), [1])
+    registro.registrar("sistema", "antes")
+    registro.encerrar()
+    registro.registrar("sistema", "depois 1")
+    registro.registrar("sistema", "depois 2")
+    assert [e["mensagem"] for e in _linhas(registro)] == ["antes", "depois 1", "depois 2"]
+
+
+def test_falha_de_disco_nao_derruba_nem_mata_o_escritor(tmp_path, capsys):
+    registro = Registro(str(tmp_path), [1])
+    registro._espera_retry_s = 0.01
+    caminho_bom = registro.caminho_arquivo
+    registro.caminho_arquivo = str(tmp_path)            # um diretório: abrir para escrita falha
+    registro.registrar("chamada", "perdido no disco")   # não levanta exceção
+    for _ in range(200):
+        if registro.estado_persistencia()["nao_persistidos"]:
+            break
+        _time.sleep(0.01)
+    estado = registro.estado_persistencia()
+    assert estado["nao_persistidos"] == 1 and estado["erros_escrita"] == 3
+    assert estado["escritor_ativo"] is True             # a thread continua viva
+    assert "não gravados" in capsys.readouterr().err    # o problema foi avisado (não é silencioso)
+    assert registro.eventos(apos_id=0)[-1]["mensagem"] == "perdido no disco"   # segue na memória
+    registro.caminho_arquivo = caminho_bom              # o disco "voltou"
+    registro.registrar("chamada", "gravado depois")
+    assert registro.encerrar()
+    assert [e["mensagem"] for e in _linhas(registro)] == ["gravado depois"]

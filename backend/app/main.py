@@ -63,6 +63,8 @@ async def ciclo_de_vida(app: FastAPI):
     await monitor.parar()
     await cliente.fechar()
     registro.registrar("sistema", "Backend encerrado")
+    # grava no disco os eventos ainda na fila (inclusive o "Backend encerrado") e para o escritor
+    await asyncio.to_thread(registro.encerrar)
 
 
 app = FastAPI(
@@ -318,6 +320,7 @@ async def monitoramento(request: Request):
         "geral": registro.geral,
         "configuracao": request.app.state.resiliencia.como_dict(),
         "ultimo_evento_id": registro.ultimo_id(),
+        "persistencia_log": registro.estado_persistencia(),
         "momento": datetime.datetime.now().isoformat(timespec="seconds"),
     }
 
